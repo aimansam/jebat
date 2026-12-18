@@ -3,6 +3,7 @@ api_bind = "0.0.0.0:9090"
 db_path = "/app/data/jebat.db"
 log_level = "info"
 loot_dir = "/app/loot"
+payloads_dir = "/app/payloads"
 
 [[listeners]]
 protocol = "https"
@@ -12,4 +13,10 @@ beacon_path = "/beacon"
 result_path = "/result"
 tls_cert = "/app/config/cert.pem"
 tls_key = "/app/config/key.pem"
+rc4_key = "aabbccddee112233"
+
+[[listeners]]
+protocol = "smb"
+bind = "0.0.0.0"
+port = 4445
 rc4_key = "aabbccddee112233"

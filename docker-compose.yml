@@ -6,10 +6,12 @@ services:
     ports:
       - "9090:9090"
       - "443:443"
+      - "4445:4445"
     volumes:
       - ./config:/app/config:ro
       - jebat-data:/app/data
       - jebat-loot:/app/loot
+      - jebat-payloads:/app/payloads
     command: ["serve", "--config", "/app/config/jebat.docker.toml"]
     environment:
       - RUST_LOG=info
@@ -17,3 +19,4 @@ services:
 volumes:
   jebat-data:
   jebat-loot:
+  jebat-payloads:

@@ -20,10 +20,10 @@ WORKDIR /app
 COPY --from=server-build /build/target/release/jebat /app/jebat
 COPY --from=web-build /build/dist /app/web/dist
 
-RUN mkdir -p /app/config /app/data /app/loot && chown -R jebat:jebat /app
+RUN mkdir -p /app/config /app/data /app/loot /app/payloads && chown -R jebat:jebat /app
 USER jebat
 
-EXPOSE 9090 443
+EXPOSE 9090 443 4445
 
 ENTRYPOINT ["/app/jebat"]
 CMD ["serve", "--config", "/app/config/jebat.toml"]
