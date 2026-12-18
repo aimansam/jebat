@@ -38,10 +38,10 @@ cargo build --release
 cd web && npm install && npm run build && cd ..
 
 # run
-./target/release/jebat-server --config config/jebat.toml
+./target/release/jebat --config config/jebat.toml
 ```
 
-Web UI at `https://127.0.0.1:9090` — login with `admin` / `admin`.
+Web UI at `http://127.0.0.1:9090` — login with `admin` / `admin`.
 
 ### Docker
 
@@ -49,7 +49,39 @@ Web UI at `https://127.0.0.1:9090` — login with `admin` / `admin`.
 docker compose up -d
 ```
 
-Ports: `9090` (API + web UI), `443` (HTTPS listener). Mount TLS certs in `config/`.
+Ports: `9090` (API + web UI), `443` (HTTPS listener), `4445` (SMB listener). Mount TLS certs in `config/`.
+
+## Remote Install
+
+One-command installs to a fresh box.
+
+**Windows (Docker Desktop):**
+
+```powershell
+# from the repo root
+powershell -ExecutionPolicy Bypass -File .\install.ps1
+```
+
+Or pipe it straight from the repo:
+
+```powershell
+irm https://raw.githubusercontent.com/aimansam/jebat/main/install.ps1 | iex
+```
+
+The script checks Docker Desktop, generates TLS certs, builds + starts the
+container, and prints the URL. Requires [Docker Desktop](https://www.docker.com/products/docker-desktop/)
+and `openssl` (via Git Bash or `winget install ShiningLight.OpenSSL.Light`).
+
+**Linux (Debian/Ubuntu VPS):**
+
+```bash
+curl -sL https://raw.githubusercontent.com/aimansam/jebat/main/install.sh | bash
+```
+
+The Linux script installs Rust + Node, builds natively, generates certs with a
+random RC4 key + admin password, creates a `systemd` service, and opens the
+firewall. See the header of `install.sh` for flags (`--port`, `--api-port`,
+`--domain`).
 
 ## Operator CLI
 
