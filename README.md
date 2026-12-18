@@ -51,6 +51,29 @@ docker compose up -d
 
 Ports: `9090` (API + web UI), `443` (HTTPS listener), `4445` (SMB listener). Mount TLS certs in `config/`.
 
+### Native Windows (no Docker)
+
+When Docker/WSL aren't available (e.g. virtualization disabled), run the
+pre-built Windows binary directly as a scheduled task:
+
+```powershell
+# from the jebat dir containing jebat.exe + web/dist + config/
+powershell -ExecutionPolicy Bypass -File .\install-native.ps1
+```
+
+`install-native.ps1` creates the required dirs, adds inbound firewall rules
+(9090/443/4445), registers a `JebatC2` scheduled task pointing at `run.bat`,
+and starts it. The process survives logout/SSH disconnect. Stop with
+`install-native.ps1 -Stop`.
+
+The Windows binary is built on the Linux dev box and shipped over SSH — no
+Docker, WSL, Node, or Rust needed on the target:
+
+```bash
+# on the Linux dev box (needs sshpass + mingw-w64)
+scripts/build-windows.sh [HOST] [USER] [PASSWORD]
+```
+
 ## Remote Install
 
 One-command installs to a fresh box.
