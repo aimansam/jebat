@@ -51,7 +51,43 @@ export const api = {
 
   listListeners: () =>
     request<{ listeners: Listener[] }>("/api/listeners"),
+
+  buildCampaign: (cfg: BuildCampaignRequest) =>
+    request<CampaignBuildResult>("/api/campaigns/build", {
+      method: "POST",
+      body: JSON.stringify(cfg),
+    }),
+
+  listArtifacts: () =>
+    request<{ artifacts: Artifact[] }>("/api/campaigns/artifacts"),
 };
+
+export interface BuildCampaignRequest {
+  stage_key: string;
+  stage_url?: string;
+  c2_host: string;
+  c2_port?: number;
+  c2_channel?: string;
+  kasturi_server?: string;
+}
+
+export interface CampaignBuildResult {
+  implant: string;
+  implant_size: number;
+  encrypted: string;
+  encrypted_size: number;
+  stage_url: string;
+  stager_available: boolean;
+  stager_path: string;
+  wrapper: string;
+  c2: { host: string; port: number; channel: string };
+  kasturi: unknown;
+}
+
+export interface Artifact {
+  filename: string;
+  size: number;
+}
 
 export interface Implant {
   agent_id: string;

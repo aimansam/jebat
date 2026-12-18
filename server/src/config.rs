@@ -16,10 +16,16 @@ pub struct ServerConfig {
     pub log_level: String,
     #[serde(default = "default_loot_dir")]
     pub loot_dir: String,
+    #[serde(default = "default_payloads_dir")]
+    pub payloads_dir: String,
 }
 
 fn default_loot_dir() -> String {
     "loot".into()
+}
+
+fn default_payloads_dir() -> String {
+    "payloads".into()
 }
 
 fn default_log_level() -> String {

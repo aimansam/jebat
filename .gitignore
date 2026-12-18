@@ -10,6 +10,9 @@ server/target/
 # Loot storage
 loot/
 
+# Campaign payload artifacts
+payloads/
+
 # TLS certs (generated locally)
 config/*.pem
 

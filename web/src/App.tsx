@@ -9,6 +9,7 @@ import Interact from "./pages/Interact";
 import Tasks from "./pages/Tasks";
 import Files from "./pages/Files";
 import Listeners from "./pages/Listeners";
+import Builder from "./pages/Builder";
 
 function App() {
   const [authed, setAuthed] = useState<boolean | null>(null);
@@ -30,6 +31,7 @@ function App() {
 
   const nav = [
     { to: "/", label: "Dashboard" },
+    { to: "/builder", label: "Builder" },
     { to: "/implants", label: "Implants" },
     { to: "/tasks", label: "Tasks" },
     { to: "/files", label: "Files" },
@@ -70,6 +72,7 @@ function App() {
       <main style={styles.main}>
         <Routes>
           <Route path="/" element={<Dashboard />} />
+          <Route path="/builder" element={<Builder />} />
           <Route path="/implants" element={<Implants />} />
           <Route path="/implants/:id" element={<Interact />} />
           <Route path="/tasks" element={<Tasks />} />
