@@ -21,8 +21,8 @@ rc4_key = "aabbccddee112233"
 # domain = "c2.example.com"
 # rc4_key = "aabbccddee112233"
 
-# [[listeners]]
-# protocol = "smb"
-# bind = "0.0.0.0"
-# port = 445
-# rc4_key = "aabbccddee112233"
+[[listeners]]
+protocol = "smb"
+bind = "0.0.0.0"
+port = 4445
+rc4_key = "aabbccddee112233"
