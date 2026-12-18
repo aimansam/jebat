@@ -68,6 +68,7 @@ jebat/
 │       ├── core/           implants.rs, taskqueue.rs, events.rs, filestore.rs
 │       ├── storage/        db.rs (SQLite via rusqlite bundled)
 │       ├── api/            REST + WebSocket endpoints (mod.rs assembles the router)
+│       │   └── campaigns.rs  Campaign Builder (POST /api/campaigns/build, GET /api/campaigns/artifacts)
 │       └── tests.rs        wire-protocol round-trip tests
 ├── cli/                    Operator CLI (crate: jebat-cli, bin: jebat-cli)
 │   └── src/                main.rs (clap) + client.rs (API client) + repl.rs (REPL)
@@ -121,6 +122,31 @@ Gotchas when testing the checkin loop:
 1. **Badang's HTTPS/WinINet channel does not work under Wine** (Wine's `wininet.dll` TLS is incomplete — WinINet error 12029). The sandbox checkin test uses the **SMB channel** (raw TCP, works under Wine). On real Windows, HTTPS works fine.
 2. The RC4 key must match between the Jebat listener config and the Badang implant `--comms-key`. Default everywhere: `aabbccddee112233`.
 3. Jebat's SMB listener publishes `implant_checkin` via the event bus but does **not** emit an `info!` log line for checkins — verify checkins by querying the `implants` table or the API, not the log.
+
+---
+
+## Campaign Builder
+
+The **Builder** web page + `/api/campaigns/build` endpoint drive the staged
+multi-stage build (encrypt → host → deliver) with no command line.
+
+- `POST /api/campaigns/build` — takes `{ stage_key, stage_url?, c2_host, c2_port?,
+  c2_channel?, kasturi_server? }`, XOR-encrypts a **pre-built** `implant.exe`
+  (in-process, byte-identical to Badang's `xor_encrypt`), hosts it in the
+  `payloads_dir`, emits a VBS wrapper if a `stager.exe` is present, and returns
+  the artifact list + URLs.
+- `GET /api/campaigns/artifacts` — lists files in the `payloads_dir`.
+- `/payloads/*` — static serve route for the payloads dir (stage-2 blobs, stager,
+  wrapper). Wired via `nest_service` in `api/mod.rs`.
+
+**Prerequisite:** the heavy `cargo build` (implant + baked stager) needs the
+Rust+mingw toolchain, so it's **not** done in the endpoint — `implant.exe` (and
+optionally `stager.exe`) must be pre-built and placed in the `payloads/` dir (or
+a sibling `badang` repo, which `locate_implant()` searches). The endpoint does
+the toolchain-free part: encrypt, host, and wrap.
+
+The XOR key here is the **stage key** (raw string), distinct from the RC4 comms
+key (hex). See `badang/docs/generate-flow.md` for the full flow.
 
 ---
 
