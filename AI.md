@@ -6,6 +6,8 @@ Guidance for AI coding agents working in this repository. Read this before makin
 
 **Jebat** is the C2 (command & control) server for Badang implants. Rust/axum backend with three protocol listeners (HTTPS, DNS, SMB), a React web UI, an operator CLI, and an implant-config builder. Named after Hang Jebat — the warrior who takes command.
 
+> **Jawatan:** Jebat **Panglima** — *the Commander*. This repo is the C2; it commands the implants.
+
 Part of the five-repo red-team framework. The server **must speak the exact wire protocol** that Badang's `src/comms/` implements — any drift between the two breaks checkin/tasking.
 
 ---

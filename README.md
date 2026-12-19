@@ -1,4 +1,4 @@
-# JEBAT
+# JEBAT PANGILMA — the Commander (C2)
 ```
 ███████ ███████ ██████   █████   ██████ 
      ██ ██      ██   ██ ██   ██    ██    
