@@ -18,12 +18,12 @@ set -euo pipefail
 #   6. Opens firewall ports (ufw, if present)
 # ────────────────────────────────────────────────────────────────────
 
-REPO="https://github.com/aimansam/jebat.git"
-INSTALL_DIR="/opt/jebat"
-DATA_DIR="/opt/jebat/data"
-LOOT_DIR="/opt/jebat/loot"
-CONFIG_DIR="/opt/jebat/config"
-SERVICE_USER="jebat"
+REPO="https://github.com/aimansam/jebat-panglima.git"
+INSTALL_DIR="/opt/jebat-panglima"
+DATA_DIR="/opt/jebat-panglima/data"
+LOOT_DIR="/opt/jebat-panglima/loot"
+CONFIG_DIR="/opt/jebat-panglima/config"
+SERVICE_USER="jebat-panglima"
 
 LISTENER_PORT=443
 API_PORT=9090
@@ -96,7 +96,7 @@ fi
 
 # ── 5. Build server ────────────────────────────────────────────────
 log "Building Jebat server (release)..."
-cargo build --release --bin jebat 2>&1 | tail -1
+cargo build --release --bin jebat-panglima 2>&1 | tail -1
 
 # ── 6. Build web UI ────────────────────────────────────────────────
 log "Building web UI..."
@@ -212,9 +212,9 @@ echo "  Admin pass:   ${ADMIN_PASS}"
 echo "  Service:      jebat.service (${STATUS})"
 echo ""
 echo "  Manage:"
-echo "    systemctl status jebat"
-echo "    systemctl restart jebat"
-echo "    journalctl -u jebat -f"
+echo "    systemctl status jebat-panglima"
+echo "    systemctl restart jebat-panglima"
+echo "    journalctl -u jebat-panglima -f"
 echo ""
 warn "Save the RC4 key and admin password — they won't be shown again."
 warn "Replace the self-signed cert with a real one for production."

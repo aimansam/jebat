@@ -20,8 +20,8 @@ cd "$REPO_ROOT"
 command -v sshpass >/dev/null || { echo "need sshpass"; exit 1; }
 command -v x86_64-w64-mingw32-gcc >/dev/null || { echo "need mingw-w64"; exit 1; }
 
-echo "[1/5] cross-compiling jebat for x86_64-pc-windows-gnu..."
-cargo build --release -p jebat --target x86_64-pc-windows-gnu
+echo "[1/5] cross-compiling jebat-panglima for x86_64-pc-windows-gnu..."
+cargo build --release -p jebat-panglima --target x86_64-pc-windows-gnu
 
 echo "[2/5] assembling bundle..."
 STAGE="$(mktemp -d)"

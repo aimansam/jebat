@@ -14,7 +14,7 @@ Part of the five-repo red-team framework. The server **must speak the exact wire
 
 ## Build & Test Commands
 
-This is a Cargo **workspace** with two members: `server` (crate `jebat`) and `cli` (crate `jebat-cli`). Run from the repo root.
+This is a Cargo **workspace** with two members: `server` (crate `jebat-panglima`) and `cli` (crate `jebat-cli`). Run from the repo root.
 
 ```bash
 # Build everything (workspace)
@@ -59,7 +59,7 @@ cd web && npm install && npm run build && cd ..
 ## Architecture
 
 ```
-jebat/
+jebat-panglima/
 ├── server/                 Rust backend (crate: jebat, bin: jebat)
 │   └── src/
 │       ├── main.rs         Entrypoint — clap subcommands (serve, init-db)
@@ -102,7 +102,7 @@ Key facts:
   - Result `0x03`: `[1B][16B agent_id][4B LE task_id][1B success][4B LE output_len][output]`
 - **11 task types** (`TaskType` enum in `protocol/tasks.rs`, `#[repr(u8)]`): Nop=0, Shell=1, SleepChange=2, Exit=3, FileUpload=4, FileDownload=5, CredDump=6, LateralMove=7, Exfil=8, SocksConnect=9, PortForward=10. Must match Badang's `TaskType` ordering exactly.
 
-**Do not reorder, rename, or renumber `TaskType` variants** — the byte values are the wire contract. Adding a new task type means adding it to *both* `jebat/server/src/protocol/tasks.rs` *and* `badang/src/comms/protocol.rs` (and the dispatch in `badang/src/comms/task.rs`).
+**Do not reorder, rename, or renumber `TaskType` variants** — the byte values are the wire contract. Adding a new task type means adding it to *both* `jebat-panglima/server/src/protocol/tasks.rs` *and* `badang-pahlawan/src/comms/protocol.rs` (and the dispatch in `badang-pahlawan/src/comms/task.rs`).
 
 ---
 
@@ -117,7 +117,7 @@ Key facts:
 
 ## Testing with Badang + Tuah
 
-The full loop (build Badang → start Jebat → detonate in Tuah sandbox → verify checkin) is orchestrated by `tuah/killchain.sh` and `tuah/test.sh`. Those scripts generate their own temp `jebat.toml` with an HTTPS **and** SMB listener.
+The full loop (build Badang → start Jebat → detonate in Tuah sandbox → verify checkin) is orchestrated by `tuah-bendahara/killchain.sh` and `tuah-bendahara/test.sh`. Those scripts generate their own temp `jebat.toml` with an HTTPS **and** SMB listener.
 
 Gotchas when testing the checkin loop:
 
@@ -144,11 +144,11 @@ multi-stage build (encrypt → host → deliver) with no command line.
 **Prerequisite:** the heavy `cargo build` (implant + baked stager) needs the
 Rust+mingw toolchain, so it's **not** done in the endpoint — `implant.exe` (and
 optionally `stager.exe`) must be pre-built and placed in the `payloads/` dir (or
-a sibling `badang` repo, which `locate_implant()` searches). The endpoint does
+a sibling `badang-pahlawan` repo, which `locate_implant()` searches). The endpoint does
 the toolchain-free part: encrypt, host, and wrap.
 
 The XOR key here is the **stage key** (raw string), distinct from the RC4 comms
-key (hex). See `badang/docs/generate-flow.md` for the full flow.
+key (hex). See `badang-pahlawan/docs/generate-flow.md` for the full flow.
 
 ---
 
@@ -157,7 +157,7 @@ key (hex). See `badang/docs/generate-flow.md` for the full flow.
 - [ ] `cargo build --release` (workspace) succeeds
 - [ ] `cargo test` passes (wire-protocol round-trip tests)
 - [ ] `cargo clippy --all-targets -- -D warnings` is clean
-- [ ] Any `protocol/` change is mirrored in `badang/src/comms/protocol.rs` (and vice versa)
+- [ ] Any `protocol/` change is mirrored in `badang-pahlawan/src/comms/protocol.rs` (and vice versa)
 - [ ] Any new `TaskType` variant is added to both repos' enums + dispatch
 - [ ] New API endpoints use the `routes(state) -> Router` pattern and are wired in `api/mod.rs`
 - [ ] Config structs have serde `default` for optional fields (so old configs don't break)

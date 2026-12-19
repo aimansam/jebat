@@ -8,7 +8,7 @@
 #   powershell -ExecutionPolicy Bypass -File .\install.ps1 -SkipBuild
 #
 # Or run it directly from the repo:
-#   irm https://raw.githubusercontent.com/aimansam/jebat/main/install.ps1 | iex
+#   irm https://raw.githubusercontent.com/aimansam/jebat-panglima/main/install.ps1 | iex
 
 param(
     [switch]$SkipBuild,        # reuse the existing image (skip `docker compose build`)

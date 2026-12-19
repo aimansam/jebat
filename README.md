@@ -57,7 +57,7 @@ When Docker/WSL aren't available (e.g. virtualization disabled), run the
 pre-built Windows binary directly as a scheduled task:
 
 ```powershell
-# from the jebat dir containing jebat.exe + web/dist + config/
+# from the jebat-panglima dir containing jebat.exe + web/dist + config/
 powershell -ExecutionPolicy Bypass -File .\install-native.ps1
 ```
 
@@ -88,7 +88,7 @@ powershell -ExecutionPolicy Bypass -File .\install.ps1
 Or pipe it straight from the repo:
 
 ```powershell
-irm https://raw.githubusercontent.com/aimansam/jebat/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/aimansam/jebat-panglima/main/install.ps1 | iex
 ```
 
 The script checks Docker Desktop, generates TLS certs, builds + starts the
@@ -98,7 +98,7 @@ and `openssl` (via Git Bash or `winget install ShiningLight.OpenSSL.Light`).
 **Linux (Debian/Ubuntu VPS):**
 
 ```bash
-curl -sL https://raw.githubusercontent.com/aimansam/jebat/main/install.sh | bash
+curl -sL https://raw.githubusercontent.com/aimansam/jebat-panglima/main/install.sh | bash
 ```
 
 The Linux script installs Rust + Node, builds natively, generates certs with a
@@ -164,7 +164,7 @@ Pre-built profiles in `config/profiles/`:
 ## Repository Structure
 
 ```
-jebat/
+jebat-panglima/
 ├── server/                   Rust backend
 │   └── src/
 │       ├── main.rs           Entry point, config loading
